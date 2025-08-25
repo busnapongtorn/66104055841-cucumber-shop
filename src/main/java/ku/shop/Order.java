@@ -14,6 +14,13 @@ public class Order {
     }
 
     public void addItem(Product prod, int quantity) {
+        try {
+            if (prod.getStock() < quantity) {
+                throw new Exception();
+            }
+        } catch (Exception e) {
+            return;
+        }
         items.add(new OrderItem(prod, quantity));
         prod.cutStock(quantity);
     }
